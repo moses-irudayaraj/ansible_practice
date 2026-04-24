@@ -1,0 +1,16 @@
+---
+# tasks file for httpd
+- name: install httpd
+  ansible.builtin.apt:
+      name: "{{pkg}}"
+      state: present
+- name: start and enable
+  ansible.builtin.service:
+      name: "{{svc}}"
+      state: started
+      enabled: true
+- name: deploy app
+  ansible.builtin.copy:
+      src: files/index.html
+      dest: "{{file_path}}"
+
